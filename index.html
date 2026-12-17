@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06060f">
+<meta name="description" content="Join the Official MPVP community on Discord.">
+<title>Official MPVP Site</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #06060f;
+  --text: #f7f6ff;
+  --muted: #aaa8c1;
+  --purple: #9b6cff;
+  --blue: #58a6ff;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(72, 36, 140, .42), transparent 36rem),
+    radial-gradient(ellipse at 85% 15%, rgba(28, 98, 190, .22), transparent 32rem),
+    radial-gradient(ellipse at 15% 85%, rgba(130, 60, 220, .18), transparent 30rem),
+    var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; content: "";
+  opacity: .35;
+  background-image:
+    linear-gradient(rgba(155, 108, 255, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 166, 255, .07) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(155, 108, 255, .04) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 96px 96px;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 15%, transparent 78%);
+}
+body::after {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; content: "";
+  background:
+    linear-gradient(180deg, rgba(6,6,15,.35) 0%, transparent 18%, transparent 82%, rgba(6,6,15,.75) 100%),
+    radial-gradient(ellipse at center, transparent 32%, rgba(3, 3, 10, .72) 100%);
+}
+#particles { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.corner {
+  position: fixed; z-index: 3; top: max(20px, env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 10px;
+  max-width: calc(50vw - 36px);
+  color: #e4ddfa; font-size: 10.5px; font-weight: 650; letter-spacing: .06em;
+  text-shadow: 0 0 18px rgba(159, 116, 255, .35);
+}
+.corner-right { right: max(24px, env(safe-area-inset-right)); text-align: right; }
+.corner-mark {
+  width: 6px; height: 6px; flex: 0 0 6px; border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--blue);
+  box-shadow: 0 0 12px #58a6ff, 0 0 24px rgba(88,166,255,.6);
+}
+main { position: relative; z-index: 2; width: 100%; min-height: 100svh; }
+
+.hero-intro {
+  position: absolute; left: 50%; top: 23%;
+  width: min(760px, calc(100% - 36px));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.kicker {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  color: #b9a5ec; font-size: 9px; font-weight: 800;
+  letter-spacing: .24em; text-transform: uppercase;
+  text-shadow: 0 0 16px rgba(155, 108, 255, .45);
+}
+.kicker::before, .kicker::after {
+  content: ""; width: 20px; height: 1px;
+  background: linear-gradient(90deg, transparent, #8e68cf);
+  flex-shrink: 0;
+}
+.kicker::after { transform: rotate(180deg); }
+
+h1 {
+  margin: 10px 0 0;
+  font-size: clamp(34px, 7vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  font-weight: 900;
+}
+h1 span {
+  display: block;
+  background: linear-gradient(110deg, #ffffff 15%, #d2c0ff 50%, #7fc0ff 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(100, 70, 190, .35));
+}
+
+.invite-wrap {
+  position: absolute; top: 43%; left: 50%;
+  width: min(810px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: arrive .95s .08s cubic-bezier(.2,.8,.2,1) both;
+}
+.invite-label {
+  margin-bottom: 10px; color: #8c84ad;
+  font-size: 8.5px; font-weight: 800;
+  letter-spacing: .34em; text-transform: uppercase;
+}
+.invite {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: clamp(10px, 2vw, 16px);
+  max-width: 100%;
+  padding: clamp(14px, 2.5vw, 20px) clamp(22px, 4.2vw, 40px);
+  border: 1px solid rgba(176, 147, 255, .42);
+  border-radius: 16px;
+  color: #f8f5ff;
+  background: linear-gradient(135deg, rgba(38, 28, 66, .88), rgba(14, 22, 42, .92));
+  box-shadow:
+    0 0 0 1px rgba(120, 90, 190, .12),
+    0 22px 75px rgba(30, 12, 75, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -2px 0 rgba(0, 0, 0, .35);
+  text-decoration: none;
+  transition: transform .28s ease, border-color .28s ease;
+  outline: none; -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(8px);
+}
+.invite::before {
+  position: absolute; inset: -1px; z-index: -1; border-radius: inherit; content: "";
+  opacity: .55;
+  background: linear-gradient(110deg, #8e51ff, transparent 45%, #3e9bff);
+  filter: blur(18px);
+  transition: opacity .28s ease;
+}
+.invite:hover, .invite:focus-visible {
+  transform: translateY(-3px) scale(1.01);
+  border-color: rgba(190, 162, 255, .85);
+}
+.invite:active { transform: translateY(-1px) scale(.99); }
+.discord-icon { width: clamp(19px, 2.6vw, 24px); height: clamp(19px, 2.6vw, 24px); flex: 0 0 auto; color: #b89aff; filter: drop-shadow(0 0 10px rgba(167, 123, 255, .65)); }
+.invite-url { font-size: clamp(13.5px, 3.4vw, 22px); font-weight: 780; letter-spacing: -.02em; white-space: nowrap; }
+.arrow {
+  display: grid; width: 22px; height: 22px; flex-shrink: 0; place-items: center;
+  border: 1px solid rgba(199, 179, 255, .24); border-radius: 50%; color: #cfc0ff;
+}
+.arrow svg { width: 11px; height: 11px; }
+
+/* BOTTOM DOWNLOAD MODS / VEXBOT SECTION */
+.download-wrap {
+  position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 28px));
+  z-index: 3;
+  display: flex; flex-direction: column; gap: 7px;
+  animation: arrive 1s .14s cubic-bezier(.2,.8,.2,1) both;
+}
+.mods-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 7px 12px;
+  border: 1px solid rgba(155, 108, 255, .38);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(24, 20, 46, .88), rgba(10, 15, 30, .92));
+  box-shadow: 0 10px 30px rgba(15, 8, 40, .55), inset 0 1px 0 rgba(255,255,255,.1);
+  text-decoration: none; color: var(--text);
+  backdrop-filter: blur(8px);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.mods-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(190, 160, 255, .8);
+}
+.mods-left { display: flex; align-items: center; gap: 10px; text-align: left; }
+.vex-logo {
+  width: 34px; height: 34px; flex-shrink: 0;
+  border-radius: 8px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, .14);
+  display: grid; place-items: center;
+  box-shadow: 0 0 12px rgba(155, 108, 255, .25);
+  overflow: hidden;
+}
+.vex-logo img, .vex-logo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mods-title { font-size: 12px; font-weight: 800; letter-spacing: .02em; color: #f4f1ff; }
+.mods-sub { font-size: 9px; color: #9c96b8; margin-top: 1px; }
+.mods-dl {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 7px;
+  font-size: 8.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #e2d4ff;
+  background: rgba(155, 108, 255, .18);
+  border: 1px solid rgba(155, 108, 255, .35);
+  flex-shrink: 0;
+}
+
+@keyframes arrive { from { opacity: 0; translate: 0 13px; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 540px) {
+  .corner { top: max(14px, env(safe-area-inset-top)); font-size: 8.5px; gap: 5px; }
+  .corner-right { right: max(12px, env(safe-area-inset-right)); }
+  .hero-intro { top: 21%; }
+  h1 { font-size: clamp(32px, 9.8vw, 46px); }
+  .invite-wrap { top: 40%; }
+  .invite { padding: 12px 16px; gap: 8px; }
+  .invite-url { font-size: clamp(12.5px, 3.6vw, 16px); }
+  .download-wrap { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); gap: 6px; }
+  .mods-btn { padding: 6px 10px; }
+  .vex-logo { width: 30px; height: 30px; }
+  .mods-title { font-size: 11px; }
+  .mods-sub { font-size: 8.5px; }
+  .mods-dl { font-size: 8px; padding: 3px 7px; }
+}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="corner corner-right">
+  <span>This is the Official mpvp site</span>
+  <span class="corner-mark" aria-hidden="true"></span>
+</div>
+<main>
+  <section class="hero-intro" aria-label="MPVP community">
+    <div class="kicker">WE'RE INVITING YOU TO JOIN OUR COMMUNITY</div>
+    <h1>
+      <span>Welcome To</span>
+      <span>MPVP</span>
+    </h1>
+  </section>
+  <div class="invite-wrap">
+    <div class="invite-label">Join the community</div>
+    <a class="invite" href="https://discord.gg/qYQuSrbHJ" target="_blank" rel="noopener noreferrer" aria-label="Click Here To Join MPVP Discord">
+      <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1a18.3 18.3 0 0 0-4.5-1.4l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.2.7 13.2 1.1 17.2a18 18 0 0 0 5.5 2.8l1.2-2a11.7 11.7 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11.7 11.7 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.1ZM8.8 14.9c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 .9 2 2.2-.9 2.2-2 2.2Zm6.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 .9 2 2.2-.9 2.2-2 2.2Z"/></svg>
+      <span class="invite-url">Click Here To Join</span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+
+  <!-- DOWNLOAD MODS / VEXBOT V1, V2 & V3.3.0 -->
+  <div class="download-wrap">
+    <!-- VEXBOT V1.0.0 ALPHA -->
+    <a class="mods-btn" href="Vexbot V1.0.0 Alpha.mcaddon" download>
+      <div class="mods-left">
+        <div class="vex-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 8h5.5l3.5 8.5L19.5 8H25l-6.3 16h-5.4L7 8Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mods-title">Vexbot V1.0.0 Alpha</div>
+          <div class="mods-sub">Minecraft Addon (.mcaddon)</div>
+        </div>
+      </div>
+      <span class="mods-dl">Download</span>
+    </a>
+
+    <!-- VEXBOT V2.0.0 -->
+    <a class="mods-btn" href="Vexbot V2.0.0.mcaddon" download>
+      <div class="mods-left">
+        <div class="vex-logo" aria-hidden="true">
+          <img src="vex.png" alt="Vexbot V2.0.0" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="mods-title">Vexbot V2.0.0</div>
+          <div class="mods-sub">Minecraft Addon (.mcaddon)</div>
+        </div>
+      </div>
+      <span class="mods-dl">Download</span>
+    </a>
+
+    <!-- VEXBOT 3.3.0 FULL -->
+    <a class="mods-btn" href="Vexbot 3.3.0 Full.mcaddon" download>
+      <div class="mods-left">
+        <div class="vex-logo" aria-hidden="true">
+          <img src="vex.png" alt="Vexbot 3.3.0 Full" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="mods-title">Vexbot 3.3.0 Full.mcaddon</div>
+          <div class="mods-sub">Minecraft Addon (.mcaddon)</div>
+        </div>
+      </div>
+      <span class="mods-dl">Download</span>
+    </a>
+  </div>
+</main>
+<script>
+(() => {
+  const canvas = document.querySelector('#particles');
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0, height = 0, dpr = 1, cubes = [], frame = 0;
+  const colors = [
+    { main: '154, 117, 255', edge: '198, 170, 255' },
+    { main: '78, 154, 255', edge: '140, 195, 255' },
+    { main: '190, 140, 255', edge: '230, 210, 255' }
+  ];
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    width = innerWidth; height = innerHeight;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(48, Math.floor(width * height / 24000));
+    cubes = Array.from({ length: count }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      s: Math.random() * 7 + 3.5, a: Math.random() * .32 + .08,
+      speed: Math.random() * .22 + .05, phase: Math.random() * 6.28,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+  }
+  function drawCube(p, alpha) {
+    const x = p.x, y = p.y, s = p.s, hw = s * 0.866, hh = s * 0.5;
+    ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + hw, y - hh); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - hh); ctx.closePath();
+    ctx.fillStyle = `rgba(${p.color.main}, ${alpha * 0.9})`; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - hw, y - hh); ctx.lineTo(x, y); ctx.lineTo(x, y + s); ctx.lineTo(x - hw, y + hh); ctx.closePath();
+    ctx.fillStyle = `rgba(${p.color.main}, ${alpha * 0.45})`; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + hw, y - hh); ctx.lineTo(x, y); ctx.lineTo(x, y + s); ctx.lineTo(x + hw, y + hh); ctx.closePath();
+    ctx.fillStyle = `rgba(${p.color.edge}, ${alpha * 0.25})`; ctx.fill();
+    ctx.strokeStyle = `rgba(${p.color.edge}, ${alpha * 1.1})`; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + hw, y - hh); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - hh); ctx.closePath(); ctx.stroke();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, width, height); ctx.shadowBlur = 0;
+    for (const p of cubes) {
+      if (!reduceMotion) { p.y -= p.speed; p.x += Math.sin(p.phase) * 0.12; p.phase += .015; if (p.y < -20) { p.y = height + 20; p.x = Math.random() * width; } }
+      drawCube(p, p.a * (0.7 + Math.sin(p.phase) * 0.35));
+    }
+    if (!reduceMotion) frame = requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize, { passive: true }); resize(); draw();
+  if (reduceMotion) cancelAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
